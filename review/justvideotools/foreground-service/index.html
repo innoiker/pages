@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just Video Tools — foreground service demonstration</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#192520}video{width:min(100%,420px);height:auto;background:#111;border-radius:8px}h1{line-height:1.25}</style>
+</head>
+<body>
+<h1>Just Video Tools</h1>
+<h2>Foreground service: local media transcoding</h2>
+<p>Google Play review demonstration. A synthetic video is selected in the editor, the user starts an MP4 export, the ongoing notification shows export progress, and its Cancel action stops the export. The editor returns to its ready state and confirms cancellation.</p>
+<video controls playsinline preload="metadata" src="demo.mp4">Your browser can <a href="demo.mp4">open the recording</a>.</video>
+<p><a href="demo.mp4">Open the recording directly (MP4)</a></p>
+<p>The recording was made in the Android emulator using the debug inspection build with test advertising. Android 15 and newer use the media-processing foreground service type; Android 10–14 use the data-sync type for the same local transcoding operation. Export is user-initiated and does not upload the selected video.</p>
+</body>
+</html>
