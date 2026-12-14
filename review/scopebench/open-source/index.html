@@ -100,6 +100,19 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.95em;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    pre code {
+      overflow-wrap: normal;
     }
 
     @media (max-width: 640px) {
@@ -122,6 +135,16 @@
 <p><a href="UVCAndroid-1.0.13-source.tar.gz">Download upstream source archive (UVCAndroid 1.0.13)</a>. The archive includes the native code and NDK build configuration from <a href="https://github.com/shiyinghan/UVCAndroid/tree/6018c7f20238832929cf61427427bb7828056260">the upstream release commit</a>.</p>
 <p>Archive SHA-256: <code>76deaf33b09e6ea8da82881f377fbc0654186d35044e7c75abc5a7b83e398d7a</code>.</p>
 <p>The application uses the separately linked libusb1.0.so from the upstream AAR. The LGPL terms apply to that library. The operator does not restrict modification for the user's own use or reverse engineering for debugging those modifications to the extent permitted by the LGPL. Contact <a href="mailto:innoiker@gmail.com">innoiker@gmail.com</a> regarding source and relinking materials.</p>
+<h2>Building libusb from the published source</h2>
+<p>Extract the archive and enter the extracted upstream repository directory. Use Android NDK 29.0.14206865 (with <code>ndk-build</code> on your PATH). The following builds the shared library for the two 64-bit Android ABIs with API level 24, without building ScopeBench itself.</p>
+<pre><code>JNI_ROOT=$(realpath libuvccamera/src/main/jni)
+OUT=$(mktemp -d)
+ndk-build -j2 NDK_PROJECT_PATH="$OUT" \
+  NDK_APPLICATION_MK="$JNI_ROOT/Application.mk" \
+  APP_BUILD_SCRIPT="$JNI_ROOT/libusb/android/jni/Android.mk" \
+  NDK_OUT="$OUT/obj" NDK_LIBS_OUT="$OUT/rebuilt" \
+  APP_ABI="arm64-v8a x86_64" APP_PLATFORM=android-24</code></pre>
+<p>The outputs are <code>libusb1.0.so</code> under <code>$OUT/rebuilt/arm64-v8a</code> and <code>$OUT/rebuilt/x86_64</code>. Building the published archive for both ABIs was verified: the library SONAME and defined global dynamic symbol sets matched the Maven Central AAR, and the ELF load segments retained 16 KB alignment. The rebuilt binary hashes were different from the originals. This is build and static ABI evidence, not a verified runtime replacement procedure.</p>
 <h2>License texts</h2><ul><li><a href="libjpeg-ijg.txt">libjpeg-ijg.txt</a></li>
 <li><a href="libjpeg-turbo.txt">libjpeg-turbo.txt</a></li>
 <li><a href="libusb-lgpl-2.1.txt">libusb-lgpl-2.1.txt</a></li>
